@@ -1,0 +1,22 @@
+/* The app's vendored fonts (public/static/fonts; licence in src/assets/fonts/OFL.txt), Latin subset only. */
+@font-face {
+	font-family: 'Inter Tight';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../assets/fonts/inter-tight-latin.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Source Serif 4';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../assets/fonts/source-serif-4-latin.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}

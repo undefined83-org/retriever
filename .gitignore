@@ -1,0 +1,10 @@
+node_modules/
+.svelte-kit/
+build/
+.cache/
+.models/
+.env
+*.log
+coverage/
+.codegraph/
+quality-report.json

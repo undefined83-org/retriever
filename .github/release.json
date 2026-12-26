@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "retriever",
+      "dockerfile": "Dockerfile",
+      "context": ".",
+      "platforms": "linux/amd64"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+title: Retriever
+description: Scoped RAG and MCP search service over Postgres pgvector and full-text search with stable citations and a built-in docs site.
+template: splash
+hero:
+  tagline: Hybrid semantic and keyword retrieval over scoped collections, returning cited evidence passages over MCP and HTTP.
+  actions:
+    - text: Architecture overview
+      link: /getting-started/overview/
+      icon: right-arrow
+    - text: MCP tools guide
+      link: /using/mcp-tools/
+      icon: document
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard
+    title="Overview and data model"
+    description="SvelteKit, Postgres 17 pgvector + FTS, pg-boss workers, and per-collection access control."
+    href="/getting-started/overview/"
+  />
+  <LinkCard
+    title="MCP tools and evidence"
+    description="Connecting clients to /mcp, searching collections, fetching citations, and handling confidence flags."
+    href="/using/mcp-tools/"
+  />
+  <LinkCard
+    title="Search, rerank, and URL ingest"
+    description="Voyage 4 / BGE embeddings, ColBERT and OpenRouter reranking, Firecrawl fallback, and llm-firewall scanning."
+    href="/features/search-and-ranking/"
+  />
+  <LinkCard
+    title="Operations and settings"
+    description="Deployment topology, Prometheus metrics, admin CLI, migrations, and environment variables."
+    href="/operations/deployment-and-metrics/"
+  />
+</CardGrid>

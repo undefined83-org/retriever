@@ -1,0 +1,51 @@
+name: Sync Docs to Retriever
+description: Publish Markdown/MDX documentation from a GitHub repository into a self-hosted Retriever collection.
+inputs:
+  retriever-url:
+    description: Retriever MCP endpoint URL (e.g. https://retriever.example.com/mcp)
+    required: true
+  retriever-token:
+    description: Retriever bearer token with write grant on the target collection
+    required: true
+  collection:
+    description: Target Retriever collection name
+    required: false
+    default: product-docs
+  docs-dir:
+    description: Path to docs directory inside the repository
+    required: false
+    default: docs/src/content/docs
+  product:
+    description: Human-readable product name prefix for indexed titles
+    required: true
+  branch:
+    description: Branch name used for source citation links
+    required: false
+    default: ${{ github.ref_name }}
+  exclude:
+    description: Comma-separated relative page paths to exclude
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Setup Node 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Install Retriever sync dependencies
+      shell: bash
+      run: npm --prefix "${{ github.action_path }}/../../../scripts/ci" ci --ignore-scripts --no-audit --no-fund
+    - name: Publish documentation pages
+      shell: bash
+      env:
+        DOCS_CHECKOUT: ${{ github.workspace }}
+        DOCS_REPO: ${{ github.repository }}
+        DOCS_BRANCH: ${{ inputs.branch }}
+        DOCS_DIR: ${{ inputs.docs-dir }}
+        DOCS_PRODUCT: ${{ inputs.product }}
+        DOCS_EXCLUDE: ${{ inputs.exclude }}
+        RETRIEVER_URL: ${{ inputs.retriever-url }}
+        RETRIEVER_DOCS_COLLECTION: ${{ inputs.collection }}
+        RETRIEVER_DOCS_TOKEN: ${{ inputs.retriever-token }}
+      run: node "${{ github.action_path }}/../../../scripts/ci/docs-sync.mjs"

@@ -1,0 +1,69 @@
+{
+  "name": "retriever",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17 <23"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && tsx scripts/build-scripts.ts",
+    "prepare": "svelte-kit sync || true",
+    "check": "svelte-kit sync && svelte-check --tsconfig tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
+    "test": "vitest run",
+    "e2e": "tsx tests/e2e.ts",
+    "eval": "tsx scripts/eval.ts && tsx scripts/eval-heldout.ts --test",
+    "migrate": "tsx scripts/migrate.ts",
+    "admin": "tsx scripts/admin.ts",
+    "models": "tsx scripts/download-model.ts",
+    "rag-lint": "node scripts/ci/rag-lint.mjs",
+    "settings-docs": "tsx scripts/settings-docs.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@modelcontextprotocol/server": "~2.4.0",
+    "@mozilla/readability": "^0.6.0",
+    "@prometheus-io/client": "^0.16.1",
+    "ipaddr.js": "^2.5.0",
+    "linkedom": "^0.18.12",
+    "lru-cache": "11.6.0",
+    "marked": "^17.0.0",
+    "onnxruntime-node": "1.30.0",
+    "p-retry": "^9.0.0",
+    "pg": "^8.16.3",
+    "pg-boss": "12.41.0",
+    "pino": "^10.4.0",
+    "unpdf": "^1.4.0",
+    "zod": "^4.1.12",
+    "@retriever/auth": "file:vendor/retriever-auth-1.2.3.tgz",
+    "@retriever/design-system": "file:vendor/retriever-design-system-0.4.0.tgz"
+  },
+  "devDependencies": {
+    "@excalidraw/utils": "0.1.8",
+    "@modelcontextprotocol/client": "~2.4.0",
+    "@sveltejs/adapter-node": "^6.0.1",
+    "@sveltejs/kit": "~3.1.1",
+    "@sveltejs/vite-plugin-svelte": "^7.2.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.5",
+    "esbuild": "^0.28.0",
+    "fast-check": "^4.11.0",
+    "mermaid": "12.3.0",
+    "msw": "^3.0.10",
+    "pdf-lib": "^1.17.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-svelte": "^4.1.1",
+    "svelte": "^5.57.2",
+    "svelte-check": "^4.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.0",
+    "vitest": "^4.0.8",
+    "yaml": "^2.9.1"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*.ts"
+  }
+}

@@ -1,0 +1,68 @@
+# Self-hosted 1-command stack for Retriever (pgvector + migrations + web/MCP + inline worker).
+# Runs SEARCH_BACKEND=local by default with baked ONNX embeddings & ColBERT reranker —
+# zero external API keys, zero per-query cost, zero telemetry, zero internal datasets.
+#
+#   cp .env.example .env   # set POSTGRES_PASSWORD
+#   docker compose up -d   # http://localhost:3000/mcp
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: retriever
+      POSTGRES_USER: retriever
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - retriever_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retriever -d retriever"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: ghcr.io/undefined83-org/retriever:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://retriever:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/retriever
+    command: ["build/scripts/migrate.js", "up"]
+    restart: "no"
+
+  retriever:
+    image: ghcr.io/undefined83-org/retriever:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${RETRIEVER_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://retriever:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/retriever
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+      SEARCH_BACKEND: ${SEARCH_BACKEND:-local}
+      RETRIEVER_WORKER: ${RETRIEVER_WORKER:-on}
+      DOCS_SITE_COLLECTIONS: ${DOCS_SITE_COLLECTIONS:-docs}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # Optional generic OIDC for the web docs/knowledge UI (MCP/API uses bearer tokens):
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_AUTHORIZATION_URL: ${OIDC_AUTHORIZATION_URL:-}
+      OIDC_TOKEN_URL: ${OIDC_TOKEN_URL:-}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
+      OIDC_ALLOWED_SUBJECTS: ${OIDC_ALLOWED_SUBJECTS:-}
+      # Optional paid OpenRouter backend (Voyage 4 + rerank-2.5):
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      # Optional URL scanning & rendering (for ingest_url):
+      LLM_FIREWALL_URL: ${LLM_FIREWALL_URL:-}
+      LLM_FIREWALL_RETRIEVER_TOKEN: ${LLM_FIREWALL_RETRIEVER_TOKEN:-}
+      FIRECRAWL_URL: ${FIRECRAWL_URL:-}
+
+volumes:
+  retriever_pg:

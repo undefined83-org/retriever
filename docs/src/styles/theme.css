@@ -1,0 +1,66 @@
+/* theme.css — Retriever brand values from @retriever/design-system tokens/themes/retriever.css. */
+
+:root {
+	--color-bg: #fafaf7;
+	--color-bg-alt: #f2f3ef;
+	--color-surface: #ffffff;
+	--color-surface-2: #eef1ef;
+	--color-surface-3: #e3e8e6;
+	--color-text: #242b30;
+	--color-text-muted: #4f5b62;
+	--color-text-subtle: #626f77;
+	--color-text-faint: #a3adb3;
+	--color-border: #d6dcdb;
+	--color-border-strong: #78848b;
+	--color-hairline: #e6eae8;
+	--color-accent: #185866;
+	--color-accent-contrast: #ffffff;
+	--color-accent-soft: rgba(24, 88, 102, 0.1);
+	--color-accent-line: rgba(24, 88, 102, 0.45);
+	--color-link: #185866;
+	--color-code-text: #242b30;
+	--color-code-bg: #eef1ef;
+	--color-tag-bg: #e1eef0;
+	--color-tag-text: #185866;
+	--shadow: 0 1px 2px rgba(36, 43, 48, 0.06);
+	--font-sans: 'Inter Tight', 'Inter', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--font-title: var(--font-sans);
+	--title-weight: 650;
+	--title-track: -0.015em;
+	--radius-control: 8px;
+	--radius-md: var(--radius-control);
+}
+
+[data-theme='dark'] {
+	--color-bg: #151b20;
+	--color-bg-alt: #11171b;
+	--color-surface: #1b2228;
+	--color-surface-2: #232c33;
+	--color-surface-3: #2b353d;
+	--color-text: #e0e8eb;
+	--color-text-muted: #aebbc1;
+	--color-text-subtle: #8d9ba2;
+	--color-text-faint: #56636b;
+	--color-border: #2d3840;
+	--color-border-strong: #5d6b74;
+	--color-hairline: #222b32;
+	--color-accent: #8bd3dc;
+	--color-accent-contrast: #10191d;
+	--color-accent-soft: rgba(139, 211, 220, 0.12);
+	--color-accent-line: rgba(139, 211, 220, 0.5);
+	--color-link: #8bd3dc;
+	--color-code-text: #e0e8eb;
+	--color-code-bg: #1f272e;
+	--color-tag-bg: #1c3036;
+	--color-tag-text: #8bd3dc;
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--color-success-soft: rgba(127, 217, 154, 0.1);
+	--color-success-border: rgba(127, 217, 154, 0.35);
+	--color-warning-soft: rgba(230, 193, 120, 0.1);
+	--color-warning-border: rgba(230, 193, 120, 0.35);
+	--color-danger-soft: rgba(240, 162, 148, 0.1);
+	--color-danger-border: rgba(240, 162, 148, 0.35);
+	--color-info-soft: rgba(143, 188, 230, 0.1);
+	--color-info-border: rgba(143, 188, 230, 0.35);
+}
