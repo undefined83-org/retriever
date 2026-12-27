@@ -22,6 +22,43 @@ docker compose up -d
 # http://localhost:3000/mcp
 ```
 
+### Put Retriever behind HTTPS (required for NextAO / HTTPS-only MCP clients)
+
+NextAO and many remote MCP clients only accept `https://` MCP endpoints. Terminate TLS at a reverse proxy in front of port `3000` and set `ORIGIN` in `.env` so OAuth callbacks and MCP origin checks match your public URL:
+
+```dotenv
+ORIGIN=https://retriever.example.com
+```
+
+Restart after editing `.env` (`docker compose up -d`).
+
+**Caddy (`Caddyfile`):**
+
+```caddy
+retriever.example.com {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
+**Nginx:**
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name retriever.example.com;
+    # ssl_certificate / ssl_certificate_key ...
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+    }
+}
+```
+
 ## Connect AI coding agents over MCP
 
 ```json
