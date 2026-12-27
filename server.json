@@ -3,7 +3,7 @@
   "name": "io.github.undefined83-org/retriever",
   "title": "Retriever",
   "description": "Self-hosted decision-aware RAG and MCP server with pgvector, local ONNX models, and OIDC.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": {
     "url": "https://github.com/undefined83-org/retriever",
     "source": "github",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/undefined83-org/retriever:0.1.1",
+      "identifier": "ghcr.io/undefined83-org/retriever:0.1.2",
       "transport": {
         "type": "streamable-http",
         "url": "http://localhost:3000/mcp"
